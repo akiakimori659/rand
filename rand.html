@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ランダム自然数ジェネレーター</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h1 { font-size: 1.5rem; text-align: center; color: #333; }
+        .control-group { margin-bottom: 1.5rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: bold; color: #555; }
+        input[type="range"] { width: 100%; cursor: pointer; }
+        .value-display { text-align: right; font-size: 0.9rem; color: #007bff; font-weight: bold; }
+        button {
+            width: 100%;
+            padding: 1rem;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #0056b3; }
+        #result {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            min-height: 50px;
+            word-wrap: break-word;
+            text-align: center;
+            font-size: 1.2rem;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        .number-tag {
+            display: inline-block;
+            background: #e7f1ff;
+            padding: 2px 8px;
+            margin: 4px;
+            border-radius: 4px;
+            border: 1px solid #b3d7ff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>ランダム自然数生成</h1>
+
+    <!-- 生成個数の設定 -->
+    <div class="control-group">
+        <label for="countSlider">生成する個数</label>
+        <input type="range" id="countSlider" min="1" max="50" value="5">
+        <div class="value-display"><span id="countValue">5</span> 個</div>
+    </div>
+
+    <!-- 範囲（最大値）の設定 ※最小は1固定 -->
+    <div class="control-group">
+        <label for="rangeSlider">数値の範囲 (1 ～ 最大値)</label>
+        <input type="range" id="rangeSlider" min="1" max="1000" value="100">
+        <div class="value-display">1 ～ <span id="rangeValue">100</span></div>
+    </div>
+
+    <button onclick="generateNumbers()">数字を生成する</button>
+
+    <div id="result">ここに結果が表示されます</div>
+</div>
+
+<script>
+    const countSlider = document.getElementById('countSlider');
+    const countValue = document.getElementById('countValue');
+    const rangeSlider = document.getElementById('rangeSlider');
+    const rangeValue = document.getElementById('rangeValue');
+    const resultDiv = document.getElementById('result');
+
+    // スライダーの値表示をリアルタイム更新
+    countSlider.oninput = function() { countValue.textContent = this.value; }
+    rangeSlider.oninput = function() { rangeValue.textContent = this.value; }
+
+    function generateNumbers() {
+        const count = parseInt(countSlider.value);
+        const max = parseInt(rangeSlider.value);
+        let numbers = [];
+
+        for (let i = 0; i < count; i++) {
+            // 1からmaxまでの乱数を生成（0は含まない）
+            const num = Math.floor(Math.random() * max) + 1;
+            numbers.push(num);
+        }
+
+        // 結果を表示
+        resultDiv.innerHTML = numbers.map(n => `<span class="number-tag">${n}</span>`).join('');
+    }
+</script>
+
+</body>
+</html>
